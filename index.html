@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Nicorești - Bucătărie românească tradițională</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F3ED;
+            color: #111111;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .sans {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .embroidery-pattern {
+            background-image: 
+                repeating-linear-gradient(45deg, #C1121F 0px, #111111 2px, #C1121F 4px, #C1121F 6px),
+                repeating-linear-gradient(-45deg, #C1121F 0px, #111111 2px, #C1121F 4px, #C1121F 6px);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px;
+            opacity: 0.9;
+        }
+
+        .embroidery-diamond {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            background: linear-gradient(135deg, #C1121F 0%, #111111 100%);
+        }
+
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23111111' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .hero-image {
+            background: linear-gradient(rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0.1)), url('https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=1200&h=1600&fit=crop') center/cover no-repeat;
+        }
+
+        .ciorba-image {
+            background: linear-gradient(rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0.1)), url('https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&h=1600&fit=crop') center/cover no-repeat;
+        }
+
+        .tochitura-image {
+            background: linear-gradient(rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0.1)), url('https://images.unsplash.com/photo-1603894584373-07a1ef425d54?w=1200&h=1600&fit=crop') center/cover no-repeat;
+        }
+
+        .mici-image {
+            background: linear-gradient(rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0.1)), url('https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=1200&h=1600&fit=crop') center/cover no-repeat;
+        }
+
+        .papanas-image {
+            background: linear-gradient(rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0.1)), url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&h=1600&fit=crop') center/cover no-repeat;
+        }
+
+        .event-image {
+            background: linear-gradient(rgba(17, 17, 17, 0.1), rgba(17, 17, 17, 0.1)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&h=1600&fit=crop') center/cover no-repeat;
+        }
+
+        .menu-card {
+            background-color: #F7F3ED;
+            border: 1px solid #D6D6D6;
+            border-radius: 0;
+        }
+
+        .btn-primary {
+            background-color: #111111;
+            color: #F7F3ED;
+            padding: 12px 32px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #111111;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #333333;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #111111;
+            padding: 12px 32px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #111111;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline:hover {
+            background-color: #111111;
+            color: #F7F3ED;
+            transform: translateY(-2px);
+        }
+
+        .section-separator {
+            height: 2px;
+            background-color: #D6D6D6;
+        }
+
+        .smooth-scroll {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .smooth-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #F7F3ED;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #D6D6D6;
+        }
+
+        .nav-link {
+            position: relative;
+            color: #111111;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #C1121F;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #C1121F;
+        }
+
+        .food-card {
+            background-color: #F7F3ED;
+            border: 1px solid #D6D6D6;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card {
+            background-color: #F7F3ED;
+            border: 1px solid #D6D6D6;
+            position: relative;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #C1121F;
+        }
+
+        @media (min-width: 1024px) {
+            .split-section {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                min-height: 60vh;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .split-section {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .split-section .image-col {
+                order: 1;
+                height: 40vh;
+            }
+
+            .split-section .text-col {
+                order: 2;
+                padding: 40px 20px;
+            }
+        }
+
+        .gallery-thumbnail {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background-color: transparent;
+            border: 1px solid #111111;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            background-color: #111111;
+            color: #F7F3ED;
+        }
+    </style>
+</head>
+<body class="paper-texture">
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="relative">
+                        <img src="download.png" alt="Restaurant Nicorești Logo" class="h-12 w-auto">
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#despre" class="nav-link text-sm font-medium">Despre</a>
+                    <a href="#preparate" class="nav-link text-sm font-medium">Preparate</a>
+                    <a href="#livrare" class="nav-link text-sm font-medium">Livrare</a>
+                    <a href="#evenimente" class="nav-link text-sm font-medium">Evenimente</a>
+                    <a href="#contact" class="nav-link text-sm font-medium">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="btn-primary">Rezervă o masă</button>
+                    <button class="btn-outline">Meniu & Comandă</button>
+                </div>
+            </div>
+        </div>
+        <div class="section-separator"></div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="split-section">
+            <div class="text-col flex items-center p-12 md:p-24">
+                <div class="max-w-lg">
+                    <h1 class="text-5xl md:text-6xl serif mb-6 leading-tight">
+                        Mâncare românească,<br>ca acasă.
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Cârciumă de familie cu tradiție de peste 45 de ani, 
+                        în inima Bucureștiului.
+                    </p>
+                    <div class="flex flex-wrap gap-6 mb-8">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 embroidery-diamond"></div>
+                            <span class="text-sm font-medium">Ridicare rapidă</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 embroidery-diamond"></div>
+                            <span class="text-sm font-medium">Livrare la domiciliu</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 embroidery-diamond"></div>
+                            <span class="text-sm font-medium">Pre-comandă</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <button class="btn-primary">Rezervă o masă</button>
+                        <button class="btn-outline">Vezi meniu & comandă</button>
+                    </div>
+                    <p class="text-sm text-gray-500">Luni–Duminică • 11:00–22:00</p>
+                </div>
+            </div>
+            <div class="image-col relative">
+                <img src="hero.png" alt="Hero image" class="w-full h-full object-cover">
+                <div class="absolute bottom-0 right-0 w-32 h-32 embroidery-pattern opacity-15"></div>
+            </div>
+        </section>
+
+        <!-- Embroidery Separator -->
+        <div class="h-2 embroidery-pattern"></div>
+        <div class="section-separator"></div>
+
+        <!-- Despre Nicorești Section -->
+        <section id="despre" class="split-section">
+            <div class="image-col relative">
+                <img src="familie.png" alt="Nicorești - Familie și tradiție" class="w-full h-full object-cover">
+            </div>
+            <div class="text-col flex items-center p-12 md:p-24">
+                <div class="max-w-lg">
+                    <h2 class="text-3xl md:text-4xl serif mb-6">
+                        Nicorești înseamnă<br>familie și tradiție.
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Când ți-e dor de ciorbele dresă bine, de sarmăluțe în foi 
+                        de varză și de gustul mesei tihnite, te așteptăm la Nicorești. 
+                        Un loc de familie, cu rețete păstrate cu grijă și porții făcute 
+                        cu respect pentru bucătăria românească.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-4 h-4 embroidery-diamond mt-1"></div>
+                            <span class="text-gray-700">Rețete românești autentice</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-4 h-4 embroidery-diamond mt-1"></div>
+                            <span class="text-gray-700">Ingrediente proaspete, gătit zilnic</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-4 h-4 embroidery-diamond mt-1"></div>
+                            <span class="text-gray-700">Atmosferă caldă, pentru prieteni și familie</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Separator -->
+        <div class="section-separator"></div>
+
+        <!-- Preparate-semnătură Section -->
+        <section id="preparate" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="split-section mb-16">
+                    <div class="image-col relative">
+                        <img src="preparate-semnatura.png" alt="Preparate semnătură" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-col flex items-center p-12 md:p-24">
+                        <div class="menu-card p-8 md:p-12 w-full paper-texture">
+                            <h2 class="serif text-2xl md:text-3xl font-bold mb-4 text-center uppercase tracking-wider">
+                                Preparate-semnătură
+                            </h2>
+                            <div class="w-full h-px bg-gray-300 mb-3"></div>
+                            <div class="w-32 h-3 mx-auto mb-8 embroidery-pattern"></div>
+                            
+                            <div class="space-y-5 mb-8">
+                                <div class="flex justify-between items-center py-2 border-b border-dotted border-gray-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-3 h-3 embroidery-diamond mt-2"></div>
+                                        <span class="font-medium">Ciorbă de burtă</span>
+                                    </div>
+                                    <span class="serif text-lg font-bold tabular-nums">25 RON</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center py-2 border-b border-dotted border-gray-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-3 h-3 embroidery-diamond mt-2"></div>
+                                        <span class="font-medium">Sărmăluțe în foi de varză (4 buc)</span>
+                                    </div>
+                                    <span class="serif text-lg font-bold tabular-nums">34 RON</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center py-2 border-b border-dotted border-gray-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-3 h-3 embroidery-diamond mt-2"></div>
+                                        <span class="font-medium">Pomana porcului</span>
+                                    </div>
+                                    <span class="serif text-lg font-bold tabular-nums">39 RON</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center py-2 border-b border-dotted border-gray-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-3 h-3 embroidery-diamond mt-2"></div>
+                                        <span class="font-medium">Tochitură țărănească</span>
+                                    </div>
+                                    <span class="serif text-lg font-bold tabular-nums">38 RON</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center py-2 border-b border-dotted border-gray-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-3 h-3 embroidery-diamond mt-2"></div>
+                                        <span class="font-medium">Storceag de crap de captură</span>
+                                    </div>
+                                    <span class="serif text-lg font-bold tabular-nums">33 RON</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center py-2 border-b border-dotted border-gray-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-3 h-3 embroidery-diamond mt-2"></div>
+                                        <span class="font-medium">Papanaș cu vișine</span>
+                                    </div>
+                                    <span class="serif text-lg font-bold tabular-nums">28 RON</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-sm text-gray-500 mb-8 text-center">
+                                Preparate alese din meniul casei. Pentru meniul complet, vezi secțiunea <a href="#meniu" class="text-black font-medium hover:underline">Meniu</a>.
+                            </p>
+                            
+                            <div class="flex flex-wrap justify-center gap-4">
+                                <button class="btn-primary">Vezi meniu & comandă</button>
+                                <button class="btn-outline">Rezervă o masă</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="food-card p-6">
+                        <div class="relative h-48 mb-6 bg-cover bg-center rounded-sm" style="background-image: url('pomana.png');">
+                            <div class="absolute top-2 right-2 w-8 h-8 embroidery-diamond opacity-70"></div>
+                        </div>
+                        <h3 class="serif text-xl font-bold mb-2">Pomana porcului</h3>
+                        <p class="text-gray-600 mb-4">Cartofi prăjiți și telemea</p>
+                        <p class="serif text-2xl font-bold">39 RON</p>
+                    </div>
+                    
+                    <div class="food-card p-6">
+                        <div class="relative h-48 mb-6 bg-cover bg-center rounded-sm" style="background-image: url('sarmale.png');">
+                            <div class="absolute top-2 right-2 w-8 h-8 embroidery-diamond opacity-70"></div>
+                        </div>
+                        <h3 class="serif text-xl font-bold mb-2">Sărmăluțe</h3>
+                        <p class="text-gray-600 mb-4">În foi de varză cu mămăliguță</p>
+                        <p class="serif text-2xl font-bold">34 RON</p>
+                    </div>
+                    
+                    <div class="food-card p-6">
+                        <div class="relative h-48 mb-6 bg-cover bg-center rounded-sm" style="background-image: url('papanas.png');">
+                            <div class="absolute top-2 right-2 w-8 h-8 embroidery-diamond opacity-70"></div>
+                        </div>
+                        <h3 class="serif text-xl font-bold mb-2">Papanaș</h3>
+                        <p class="text-gray-600 mb-4">Dulceață de vișine și smântână</p>
+                        <p class="serif text-2xl font-bold">28 RON</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Separator -->
+        <div class="section-separator"></div>
+
+        <!-- Comandă Online Section -->
+        <section id="livrare" class="split-section">
+            <div class="text-col flex items-center p-12 md:p-24">
+                <div class="max-w-lg">
+                    <h2 class="text-3xl md:text-4xl serif mb-8">
+                        Comandă simplu.<br>Mănânci bine.
+                    </h2>
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-bold mt-1">1</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Alegi din meniu</h4>
+                                <p class="text-gray-600 text-sm">Explorează rețetele noastre autentice românești</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-bold mt-1">2</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Selectezi livrare sau ridicare</h4>
+                                <p class="text-gray-600 text-sm">Livrăm în București sau vii să iei comanda</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-bold mt-1">3</div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Confirmăm rapid</h4>
+                                <p class="text-gray-600 text-sm">Primești confirmarea și timpul estimat de livrare</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card p-6 mb-8">
+                        <h4 class="font-bold mb-4">Condiții de livrare</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Minim comandă:</span>
+                                <span class="font-semibold">100 RON</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Zona 1:</span>
+                                <span class="font-semibold">0 RON</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Zona 2:</span>
+                                <span class="font-semibold">15 RON</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="btn-primary">Vezi meniu & comandă</button>
+                        <button class="btn-outline">Pre-comandă</button>
+                    </div>
+                </div>
+            </div>
+            <div class="image-col relative">
+                <img src="comandasimplu.png" alt="Comandă simplu" class="w-full h-full object-cover">
+            </div>
+        </section>
+
+        <!-- Section Separator -->
+        <div class="section-separator"></div>
+
+        <!-- Dulciuri Section -->
+        <section class="split-section">
+            <div class="image-col relative">
+                <img src="dulciuricalabunica.png" alt="Dulciuri ca la bunica" class="w-full h-full object-cover">
+            </div>
+            <div class="text-col flex items-center p-12 md:p-24">
+                <div class="max-w-lg">
+                    <h2 class="text-3xl md:text-4xl serif mb-8">
+                        Dulciuri ca la bunica
+                    </h2>
+                    <div class="space-y-6 mb-8">
+                        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+                            <span class="text-lg">Tortul casei</span>
+                            <span class="serif text-lg font-bold">28 RON</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+                            <span class="text-lg">Lapte de pasăre</span>
+                            <span class="serif text-lg font-bold">24 RON</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+                            <span class="text-lg">Papanaș cu vișine</span>
+                            <span class="serif text-lg font-bold">28 RON</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500">
+                        Pentru meniu complet și comenzi, intră în secțiunea <a href="#" class="text-black font-semibold hover:text-red-700 underline">Meniu</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Separator -->
+        <div class="section-separator"></div>
+
+        <!-- Evenimente Section -->
+        <section id="evenimente" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="split-section mb-12">
+                    <div class="text-col flex items-center p-12 md:p-24">
+                        <div class="max-w-lg">
+                            <h2 class="text-3xl md:text-4xl serif mb-8">
+                                Locul potrivit<br>pentru evenimentele tale
+                            </h2>
+                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                                De la întâlniri corporate și aniversări, până la cină 
+                                relaxate cu prietenii — la Nicorești găsești gustul românesc 
+                                autentic și o atmosferă caldă.
+                            </p>
+                            <div class="flex flex-wrap gap-3 mb-8">
+                                <span class="badge">Aniversări</span>
+                                <span class="badge">Corporate</span>
+                                <span class="badge">Mese cu prietenii</span>
+                            </div>
+                            <button class="btn-primary">Rezervă pentru eveniment</button>
+                        </div>
+                    </div>
+                    <div class="image-col relative">
+                        <img src="eveniment.png" alt="Evenimente" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="gallery-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&h=400&fit=crop');"></div>
+                    <div class="gallery-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&h=400&fit=crop');"></div>
+                    <div class="gallery-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=400&fit=crop');"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Separator -->
+        <div class="section-separator"></div>
+
+        <!-- Contact + Map Section -->
+        <section id="contact" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="contact-card p-8">
+                        <h3 class="serif text-2xl font-bold mb-6">Contact</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start space-x-4">
+                                <svg class="w-5 h-5 text-gray-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium">Adresă</p>
+                                    <p class="text-gray-600">Strada Toamnei 13,<br>București 030167</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <svg class="w-5 h-5 text-gray-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium">Telefon</p>
+                                    <p class="text-gray-600">+40 21 211 2480<br>+40 724 290 550</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <svg class="w-5 h-5 text-gray-600 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium">Program</p>
+                                    <p class="text-gray-600">Luni–Duminică<br>11:00–22:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <button class="btn-primary">Sună acum</button>
+                            <button class="btn-outline">Deschide în Google Maps</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-200 rounded-sm overflow-hidden border border-gray-300">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2845.4381662380694!2d26.07660701585166!3d44.43737367909945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff7ef70d991b%3A0x1422b5c03a2f64a4!2sStrada%20Toamnei%2013%2C%20Bucure%C8%99ti%20030167!5e0!3m2!1sen!2sro!4v1640000000000!5m2!1sen!2sro" 
+                            width="100%" 
+                            height="400" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Separator -->
+        <div class="section-separator"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 md:py-12 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-2 embroidery-pattern mb-8"></div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <img src="download.png" alt="Restaurant Nicorești Logo" class="h-10 w-auto mb-4 filter brightness-0 invert">
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Mâncare românească autentică cu tradiție de peste 45 de ani
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Links rapide</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#despre" class="text-gray-400 hover:text-white transition-colors">Despre</a></li>
+                        <li><a href="#preparate" class="text-gray-400 hover:text-white transition-colors">Meniu</a></li>
+                        <li><a href="#livrare" class="text-gray-400 hover:text-white transition-colors">Livrare</a></li>
+                        <li><a href="#evenimente" class="text-gray-400 hover:text-white transition-colors">Evenimente</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Contact</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>+40 21 211 2480</li>
+                        <li>+40 724 290 550</li>
+                        <li>Strada Toamnei 13</li>
+                        <li>București 030167</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">Program</h5>
+                    <p class="text-sm text-gray-400">
+                        Luni–Duminică<br>
+                        11:00–22:00
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-sm text-gray-500">© 2026 Restaurant Nicorești. Toate drepturile rezervate.</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-sm text-gray-400">crafted in the clouds by</span>
+                        <a href="https://www.sky.ro" target="_blank" rel="noopener noreferrer">
+                            <img src="skyro-LOGO-6A-final -without tagline-01.png" alt="Sky.ro Logo" class="h-6 w-auto">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('smooth-scroll');
+            observer.observe(section);
+        });
+
+        // Mobile menu toggle
+        const header = document.querySelector('.sticky-header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
