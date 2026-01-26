@@ -251,7 +251,8 @@
 
         .sticky-header {
             position: sticky;
-            top: 0;
+            top: var(--promo-bar-height);
+            top: calc(var(--promo-bar-height) + env(safe-area-inset-top));
             z-index: 1000;
             background-color: #F7F3ED;
             backdrop-filter: blur(10px);
