@@ -372,7 +372,7 @@
                 Concept demo • Conținut orientativ • Dezvoltat de <a href="https://www.sky.ro" class="promo-bar-link" target="_blank" rel="noopener noreferrer">sky.ro</a> • 
                 <a href="mailto:dan.trifan@sky.ro" class="promo-bar-link">dan.trifan@sky.ro</a> • 
                 <a href="tel:+40720088880" class="promo-bar-link">+4 0720 088 880</a>
-                <a href="#" class="promo-bar-cta">Contact</a>
+                <a href="https://wa.me/40720088880" class="promo-bar-cta" target="_blank" rel="noopener noreferrer">Contact</a>
             </div>
             
             <!-- Mobile layout -->
@@ -871,21 +871,35 @@
             observer.observe(section);
         });
 
-        // Mobile menu toggle
+        // Header hide/show on scroll
         const header = document.querySelector('.sticky-header');
         let lastScroll = 0;
+        let headerHeight = header.offsetHeight;
 
         window.addEventListener('scroll', () => {
             const currentScroll = window.pageYOffset;
             
+            // Add shadow when scrolled
             if (currentScroll > 100) {
                 header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
             } else {
                 header.style.boxShadow = 'none';
             }
             
+            // Hide header when scrolling down
+            if (currentScroll > lastScroll && currentScroll > headerHeight) {
+                header.style.transform = 'translateY(-100%)';
+            } 
+            // Show header when scrolling up
+            else if (currentScroll < lastScroll) {
+                header.style.transform = 'translateY(0)';
+            }
+            
             lastScroll = currentScroll;
         });
+
+        // Initialize header transform
+        header.style.transition = 'transform 0.3s ease-in-out';
 
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
